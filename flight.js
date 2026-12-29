@@ -2,7 +2,7 @@ export const clamp = (x, low, high) => Math.min(high, Math.max(low, x))
 
 export function aircraft() {
   return {
-    x: 0, y: 0, z: 0, speed: 0, throttle: 0, climb: 0,
+    x: 0, y: 0, z: 0, speed: 0, started: false, climb: 0,
     heading: 0, pitch: 0, bank: 0, rollRate: 0, pitchRate: 0, yawRate: 0,
     airborne: false, stalled: false
   }
@@ -11,9 +11,12 @@ export function aircraft() {
 // Metres, seconds and radians. North is -Z; positive heading turns right.
 export function step(p, input, dt, ground) {
   const damp = (from, to, rate) => from + (to - from) * (1 - Math.exp(-rate * dt))
-  p.throttle = clamp(p.throttle + input.power * dt * 0.4, 0, 1)
+  if (!p.started) {
+    if (!input.roll && !input.pitch && !input.yaw) return
+    p.started = true
+  }
   const drag = 0.00115 * p.speed ** 2 + (p.airborne ? 0.5 : 1.6)
-  p.speed = clamp(p.speed + dt * (9 * p.throttle - drag - 9.81 * Math.sin(p.pitch)), 0, 108)
+  p.speed = clamp(p.speed + dt * (9 - drag - 9.81 * Math.sin(p.pitch)), 0, 108)
 
   const authority = clamp(p.speed / 30, 0, 1)
   const lift = clamp((p.speed - 14) / 17, 0, 1)
@@ -23,7 +26,7 @@ export function step(p, input, dt, ground) {
   const limit = clamp(clearance / 6, 0, 1) * 1.25
   p.bank = clamp(p.bank + (p.rollRate - p.bank * 0.85) * dt, -limit, limit)
   p.pitchRate = damp(p.pitchRate, input.pitch * authority * 0.76, 5)
-  const trim = 0.085 * lift * Math.max(0, (p.throttle - 0.8) * 5)
+  const trim = 0.085 * lift * clamp((60 - p.y) / 20, 0, 1)
   const target = trim - (p.airborne ? 0.52 * (1 - lift) : 0)
   p.pitch = clamp(p.pitch + dt * (p.pitchRate + (target - p.pitch) * 0.85),
     p.airborne ? -0.85 : 0, p.airborne ? 0.85 : 0.14)

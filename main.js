@@ -18,7 +18,7 @@ const { scene, sky, shadow, gates } = world()
 const { body, prop } = airplane()
 scene.add(body)
 let plane = aircraft()
-let cockpit = false, paused = false, invertX = false, invertY = false
+let cockpit = false, paused = false, invertX = true, invertY = true
 let score = 0, passed = 0, cameraBank = 0, audio
 const outsideValley = () => Math.max(Math.abs(plane.x), Math.abs(plane.z)) >= 6000
 
@@ -46,6 +46,9 @@ function createSound() {
 
 function action(key) {
   switch (key) {
+    case 'start':
+      if (!paused) plane.started = true
+      return
     case 'r':
       plane = aircraft()
       score = passed = cameraBank = 0
@@ -87,8 +90,6 @@ function hud(input) {
   })
   $('speed').textContent = round(plane.speed * 1.94384)
   $('alt').textContent = round(plane.y * 3.28084)
-  $('power').textContent = round(plane.throttle * 100)
-  $('fill').style.width = `${plane.throttle * 100}%`
   $('bank').style.transform = `rotate(${plane.bank}rad)`
   $('horizon').style.transform = `translateY(${plane.pitch * 100}px)`
   $('source').textContent = input.connected ? 'Gamepad' : 'Keyboard'
@@ -96,9 +97,9 @@ function hud(input) {
   $('dot').style.top = `${50 + input.pitch * 46}%`
   $('score').textContent = `${score} / ${gates.length}`
   $('message').textContent = outsideValley() ? 'Valley boundary - R to reset'
-    : paused ? 'Paused - P to resume' : plane.stalled ? 'STALL - increase throttle'
+    : paused ? 'Paused - P to resume' : plane.stalled ? 'STALL - lower the nose'
     : passed === gates.length ? `Run complete: ${score}/${passed} - R to retry`
-    : plane.speed < 1 && !plane.airborne ? 'Hold W to take off' : ''
+    : !plane.started ? 'Tilt the stick or press an arrow key to take off' : ''
 }
 
 const offset = new T.Vector3()
@@ -106,7 +107,7 @@ function render(dt) {
   body.position.set(plane.x, plane.y + 1.84, plane.z)
   body.rotation.set(plane.pitch, -plane.heading, -plane.bank, 'YXZ')
   prop.visible = !cockpit
-  prop.rotation.z += dt * (3 + plane.throttle * 95)
+  prop.rotation.z += dt * (3 + plane.speed * 1.15)
   shadow.position.set(plane.x, ground(plane.x, plane.z) + 0.09, plane.z)
   shadow.rotation.order = 'YXZ'
   shadow.rotation.y = -plane.heading
@@ -150,8 +151,8 @@ function frame(now) {
   if (audio) {
     const { ctx, engine, wind, gain, enabled } = audio
     const volume = enabled && !paused ? 1 : 0
-    engine.frequency.setTargetAtTime(38 + plane.throttle * 97, ctx.currentTime, 0.1)
-    gain.gain.setTargetAtTime(volume * (0.04 + 0.11 * plane.throttle), ctx.currentTime, 0.05)
+    engine.frequency.setTargetAtTime(38 + plane.speed * 1.15, ctx.currentTime, 0.1)
+    gain.gain.setTargetAtTime(volume * (0.04 + 0.0013 * plane.speed), ctx.currentTime, 0.05)
     wind.gain.setTargetAtTime(volume * 0.23 * (plane.speed / 100) ** 2, ctx.currentTime, 0.05)
   }
   hud(input)

@@ -10,7 +10,10 @@ export function controls(action) {
   const commands = ['KeyR', 'KeyC', 'KeyM', 'KeyP', 'KeyX', 'KeyY']
   window.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.code.startsWith('Arrow')) e.preventDefault()
+    if (e.code.startsWith('Arrow')) {
+      e.preventDefault()
+      if (!e.repeat) action('start')
+    }
     keys.add(e.code)
     if (!e.repeat && commands.includes(e.code)) action(e.code.slice(3).toLowerCase())
   })
@@ -23,8 +26,7 @@ export function controls(action) {
       connected: !!pad,
       roll: axis('ArrowRight', 'ArrowLeft') || curve(pad?.axes[0] ?? 0) * (invertX ? -1 : 1),
       pitch: axis('ArrowDown', 'ArrowUp') || curve(pad?.axes[1] ?? 0) * (invertY ? -1 : 1),
-      yaw: axis('KeyE', 'KeyQ'),
-      power: axis('KeyW', 'KeyS')
+      yaw: axis('KeyE', 'KeyQ')
     }
   }
 }

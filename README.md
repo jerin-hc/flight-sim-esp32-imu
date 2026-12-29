@@ -11,13 +11,12 @@ npm install
 npm run dev
 ```
 
-Open the URL printed in the terminal (usually **http://localhost:5173**). Hold **W** until the plane takes off, then steer through the orange rings. Press **Ctrl+C** in the terminal to stop the server.
+Open the URL printed in the terminal (usually **http://localhost:5173**). Tilt the stick or tap an arrow key, then return to center. The plane accelerates and takes off automatically. Steer through the orange rings. Press **Ctrl+C** in the terminal to stop the server.
 
 ## Controls
 
 | Keys | Action |
 | --- | --- |
-| W / S | Increase / decrease throttle |
 | Left / Right | Roll left / right |
 | Down / Up | Nose up / down |
 | Q / E | Rudder left / right |
@@ -28,7 +27,7 @@ Open the URL printed in the terminal (usually **http://localhost:5173**). Hold *
 
 ## ESP32 flight stick (optional)
 
-Pair the stick in your computer's Bluetooth settings. Open the simulator in Chrome, click the page, and tilt the stick. Check that the input indicator responds. Use **X** to invert roll or **Y** to invert pitch. Throttle and rudder still use the keyboard.
+Pair the stick in your computer's Bluetooth settings. Open the simulator in Chrome, click the page, and tilt the stick. Both gamepad axes are reversed by default. Press **X** to flip roll or **Y** to flip pitch. Keyboard controls are unchanged.
 
 ## Test and build
 

@@ -36,8 +36,6 @@ section { bottom: 78px; height: 104px }
 .stats > div { padding: 0 20px; min-width: 116px }
 .stats > div + div { border-left: 1px solid #ffffff30 }
 .stats b { color: white; font-size: 32px; font-weight: 600 }
-.bar { height: 4px; background: #ffffff30; border-radius: 4px }
-#fill { height: 100%; background: #ff9a48 }
 .attitude { width: 104px; height: 104px; border: 5px solid #15283b; outline: 1px solid #ffffff75; border-radius: 50%; overflow: hidden }
 #bank { height: 100% }
 #horizon { position: absolute; inset: -250%; background: linear-gradient(#387da9 49.8%, white 49.8% 50.2%, #986743 50.2%) }
