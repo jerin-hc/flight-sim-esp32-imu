@@ -21,6 +21,7 @@ Open the URL printed in the terminal (usually **http://localhost:5173**). Tilt t
 | Down / Up | Nose up / down |
 | Q / E | Rudder left / right |
 | C | Switch between chase and cockpit views |
+| F | Toggle fullscreen (Esc to exit) |
 | M | Toggle sound |
 | P | Pause or resume |
 | R | Reset the flight |

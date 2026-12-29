@@ -44,8 +44,27 @@ function createSound() {
   return { ctx, engine, gain, wind, enabled: false }
 }
 
+let fullscreenErrorUntil = 0
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  } catch (error) {
+    console.error('Fullscreen unavailable:', error)
+    fullscreenErrorUntil = performance.now() + 5000
+  }
+}
+document.addEventListener('fullscreenchange', () => {
+  fullscreenErrorUntil = 0
+  const label = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen'
+  $('f').title = `${label} (F)`
+  $('f').setAttribute('aria-label', label)
+  resize()
+})
+
 function action(key) {
   switch (key) {
+    case 'f': return toggleFullscreen()
     case 'start':
       if (!paused) plane.started = true
       return
@@ -96,7 +115,9 @@ function hud(input) {
   $('dot').style.left = `${50 + input.roll * 46}%`
   $('dot').style.top = `${50 + input.pitch * 46}%`
   $('score').textContent = `${score} / ${gates.length}`
-  $('message').textContent = outsideValley() ? 'Valley boundary - R to reset'
+  $('message').textContent = performance.now() < fullscreenErrorUntil
+    ? 'Fullscreen unavailable. Open the simulator in a standalone browser.'
+    : outsideValley() ? 'Valley boundary - R to reset'
     : paused ? 'Paused - P to resume' : plane.stalled ? 'STALL - lower the nose'
     : passed === gates.length ? `Run complete: ${score}/${passed} - R to retry`
     : !plane.started ? 'Tilt the stick or press an arrow key to take off' : ''

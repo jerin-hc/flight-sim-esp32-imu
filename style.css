@@ -18,6 +18,8 @@ header { top: 24px; align-items: flex-start }
 small { display: block; font-size: 10px; letter-spacing: 1.6px; color: #c2d4e1; text-transform: uppercase }
 .brand small { letter-spacing: 3.5px; margin-top: 2px }
 nav { padding: 6px }
+#f svg { display: block }
+:root:not(:fullscreen) #f path:last-child, :fullscreen #f path:first-child { display: none }
 button { font: inherit; font-size: 13px; color: inherit; background: none; border: none; cursor: pointer; padding: 10px 13px; border-radius: 8px }
 button:hover, button:focus-visible { background: #ffffff25 }
 aside { position: absolute; top: 102px; left: var(--edge); padding: 10px 15px; gap: 10px; font-size: 13px }
@@ -49,7 +51,7 @@ section { bottom: 78px; height: 104px }
 #dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #ffa547; transform: translate(-50%,-50%); box-shadow: 0 0 10px #ff962ba6 }
 footer { position: absolute; bottom: 0; width: 100%; background: #0b192aeb; justify-content: center; gap: 2.5vw; min-height: 52px; font-size: 12px; color: #d5e3ed }
 kbd { display: inline-block; padding: 3px; min-width: 22px; text-align: center; background: #ffffff0e; border: 1px solid #ffffff42; border-radius: 5px; margin-right: 3px; color: white }
-@media(max-width: 960px) {
+@media(max-width: 1024px) {
   .stats > div { padding: 0 10px; min-width: 80px }
   .stats b { font-size: 23px }
   footer { flex-wrap: wrap; gap: 6px 12px }

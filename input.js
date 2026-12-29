@@ -7,7 +7,7 @@ export function curve(value) {
 
 export function controls(action) {
   const keys = new Set()
-  const commands = ['KeyR', 'KeyC', 'KeyM', 'KeyP', 'KeyX', 'KeyY']
+  const commands = ['KeyR', 'KeyC', 'KeyM', 'KeyP', 'KeyX', 'KeyY', 'KeyF']
   window.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return
     if (e.code.startsWith('Arrow')) {
