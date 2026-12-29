@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ridgeline | Flight Sim</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <header>
+    <div class="brand panel">
+      <svg width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="#ff9a48" stroke-width="3">
+        <path d="M2 26 16 5l14 21H2M20 12l4-5 12 19M10 26l6-9 6 9"/>
+      </svg>
+      <div>RIDGELINE<small>FLIGHT SIM</small></div>
+    </div>
+    <div class="compass"><div id="tape"></div><b id="heading"></b></div>
+    <nav class="panel">
+      <button id="c" title="Camera (C)">Chase</button>
+      <button id="m" title="Toggle audio (M)">Sound off</button>
+      <button id="p" title="Pause or resume (P)">Pause</button>
+    </nav>
+  </header>
+  <aside class="panel"><span class="ring"></span> Valley run <strong id="score"></strong></aside>
+  <div id="message" role="status"></div>
+  <section>
+    <div class="panel stats">
+      <div><small>Airspeed</small><b id="speed"></b> kt</div>
+      <div><small>Altitude</small><b id="alt"></b> ft</div>
+      <div><small>Throttle</small><b id="power"></b> %<div class="bar"><div id="fill"></div></div></div>
+    </div>
+    <div class="attitude">
+      <div id="bank"><div id="horizon"></div></div>
+      <svg width="84" height="20" viewBox="0 0 84 20"><path d="M3 10h26l6 6 7-9 7 9 6-6h26" fill="none" stroke="#ffb04d" stroke-width="4"/></svg>
+    </div>
+    <div class="panel stick">
+      <div><small id="source">Keyboard</small><button id="x">X normal</button><button id="y">Y normal</button></div>
+      <div class="pad"><i id="dot"></i></div>
+    </div>
+  </section>
+  <footer>
+    <span><kbd>W</kbd><kbd>S</kbd> Throttle</span>
+    <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Roll</span>
+    <span><kbd>&darr;</kbd> Nose up</span>
+    <span><kbd>&uarr;</kbd> Nose down</span>
+    <span><kbd>Q</kbd><kbd>E</kbd> Rudder</span>
+    <span><kbd>C</kbd> View</span>
+    <button id="r"><kbd>R</kbd> Reset</button>
+  </footer>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

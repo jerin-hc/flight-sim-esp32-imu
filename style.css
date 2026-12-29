@@ -1,0 +1,71 @@
+* { box-sizing: border-box }
+body {
+  margin: 0; overflow: hidden; color: white; background: #182536;
+  font: 600 14px system-ui,sans-serif; font-variant-numeric: tabular-nums;
+  --edge: clamp(14px, 2.5vw, 40px);
+}
+#view { display: block; width: 100vw; height: 100dvh }
+header, section, footer, .brand, .stats, .stick, aside, nav {
+  display: flex; align-items: center; justify-content: space-between;
+}
+header, section { position: absolute; left: var(--edge); right: var(--edge) }
+header { top: 24px; align-items: flex-start }
+.panel, .attitude, .compass b {
+  background: #0d2034df; border: 1px solid #ffffff40; border-radius: 14px;
+  box-shadow: 0 5px 18px #0a182423; backdrop-filter: blur(10px);
+}
+.brand { gap: 11px; padding: 12px 18px; letter-spacing: 2px; font-weight: 850; font-size: 16px }
+small { display: block; font-size: 10px; letter-spacing: 1.6px; color: #c2d4e1; text-transform: uppercase }
+.brand small { letter-spacing: 3.5px; margin-top: 2px }
+nav { padding: 6px }
+button { font: inherit; font-size: 13px; color: inherit; background: none; border: none; cursor: pointer; padding: 10px 13px; border-radius: 8px }
+button:hover, button:focus-visible { background: #ffffff25 }
+aside { position: absolute; top: 102px; left: var(--edge); padding: 10px 15px; gap: 10px; font-size: 13px }
+.ring { width: 15px; height: 15px; border: 3px solid #ffad31; border-radius: 50% }
+strong { color: #ffb860; margin-left: 12px }
+.compass, .attitude, #message { position: absolute; left: 50%; transform: translateX(-50%) }
+.compass { width: min(31vw, 390px); overflow: hidden; height: 78px; text-align: center; mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent) }
+#tape { position: relative; height: 34px; color: white; text-shadow: 0 1px 4px #113757 }
+#tape span { position: absolute; transform: translateX(-50%); font-size: 12px }
+#tape span:after { content: ""; display: block; width: 1px; height: 7px; background: white; margin: 4px auto }
+.compass b { display: inline-block; border-radius: 7px; padding: 5px 13px; font: bold 16px monospace; border-top: 3px solid #ffa547 }
+#message { top: 23%; background: #0d2034db; padding: 10px 20px; border-radius: 22px; text-align: center }
+#message:empty { display: none }
+section { bottom: 78px; height: 104px }
+.stats { padding: 18px 0; color: #b6cbd8; gap: 0 }
+.stats > div { padding: 0 20px; min-width: 116px }
+.stats > div + div { border-left: 1px solid #ffffff30 }
+.stats b { color: white; font-size: 32px; font-weight: 600 }
+.bar { height: 4px; background: #ffffff30; border-radius: 4px }
+#fill { height: 100%; background: #ff9a48 }
+.attitude { width: 104px; height: 104px; border: 5px solid #15283b; outline: 1px solid #ffffff75; border-radius: 50%; overflow: hidden }
+#bank { height: 100% }
+#horizon { position: absolute; inset: -250%; background: linear-gradient(#387da9 49.8%, white 49.8% 50.2%, #986743 50.2%) }
+#horizon:before { content: ""; position: absolute; inset: 0; width: 25px; margin: auto; background: repeating-linear-gradient(transparent 0 16px,#ffffffaa 16px 18px); height: 142px }
+.attitude svg { position: absolute; left: 5px; top: 36px; filter: drop-shadow(0 1px 2px #142335) }
+.stick { padding: 12px 18px; gap: 20px }
+.stick button { display: block; padding: 3px 0; font-size: 12px; color: #e3edf5 }
+.stick small { margin-bottom: 4px }
+.pad { width: 72px; height: 72px; border-radius: 9px; position: relative; border: 1px solid #ffffff63;
+  background: linear-gradient(90deg,transparent 49%,#ffffff45 49% 51%,transparent 51%),linear-gradient(transparent 49%,#ffffff45 49% 51%,transparent 51%) }
+#dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #ffa547; transform: translate(-50%,-50%); box-shadow: 0 0 10px #ff962ba6 }
+footer { position: absolute; bottom: 0; width: 100%; background: #0b192aeb; justify-content: center; gap: 2.5vw; min-height: 52px; font-size: 12px; color: #d5e3ed }
+kbd { display: inline-block; padding: 3px; min-width: 22px; text-align: center; background: #ffffff0e; border: 1px solid #ffffff42; border-radius: 5px; margin-right: 3px; color: white }
+@media(max-width: 960px) {
+  .stats > div { padding: 0 10px; min-width: 80px }
+  .stats b { font-size: 23px }
+  footer { flex-wrap: wrap; gap: 6px 12px }
+  nav button { padding: 9px 6px; font-size: 12px }
+}
+@media(max-width: 690px) {
+  .compass { top: 67px }
+  .brand { padding: 8px; font-size: 12px }
+  .brand svg, aside .ring, .stick > div:first-child { display: none }
+  aside { top: 90px; padding: 6px; gap: 0 }
+  section { bottom: 90px }
+  .stick { padding: 5px }
+  .pad { width: 52px; height: 52px }
+  .attitude { bottom: 96px; scale: .75; transform-origin: left }
+  .stats small { font-size: 9px; letter-spacing: 0 }
+  .stats > div { min-width: 65px; padding: 0 6px }
+}
